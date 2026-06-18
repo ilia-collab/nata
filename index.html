@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ნატალი ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e7,
+        #e8d5ff
+    );
+
+    background-size: 220% 220%;
+    animation: bgFlow 12s ease-in-out infinite;
+}
+
+body::before,
+body::after {
+    content:"";
+    position:fixed;
+    inset:-20%;
+    pointer-events:none;
+    z-index:0;
+}
+
+body::before {
+    background:
+    linear-gradient(115deg, transparent 0 45%, rgba(255,255,255,.24) 50%, transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 1px, transparent 1px 32px);
+    animation: lightSweep 10s linear infinite;
+}
+
+body::after {
+    background:
+    linear-gradient(42deg, rgba(255,111,174,.18), transparent 38%),
+    linear-gradient(218deg, rgba(123,91,255,.16), transparent 42%);
+    opacity:.75;
+    animation: softShift 13s ease-in-out infinite alternate;
+}
+
+.ambient {
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+}
+
+.ambient span {
+    position:absolute;
+    bottom:-60px;
+    color:rgba(181,43,103,.26);
+    font-size:clamp(22px, 4vw, 50px);
+    animation: floatUp var(--time) linear infinite;
+    animation-delay:var(--delay);
+    transform:translateX(-50%);
+}
+
+.ambient span:nth-child(1) { left:9%; --time:13s; --delay:-2s; }
+.ambient span:nth-child(2) { left:23%; --time:16s; --delay:-8s; }
+.ambient span:nth-child(3) { left:41%; --time:14s; --delay:-5s; }
+.ambient span:nth-child(4) { left:61%; --time:18s; --delay:-10s; }
+.ambient span:nth-child(5) { left:78%; --time:15s; --delay:-3s; }
+.ambient span:nth-child(6) { left:92%; --time:17s; --delay:-12s; }
+
+.ambient img {
+    position:absolute;
+    bottom:-180px;
+    width:clamp(74px, 12vw, 132px);
+    aspect-ratio:3 / 4;
+    object-fit:cover;
+    border-radius:18px;
+    border:3px solid rgba(255,255,255,.75);
+    box-shadow:
+    0 16px 38px rgba(89,18,53,.22),
+    0 0 0 1px rgba(181,43,103,.16);
+    opacity:.72;
+    filter:saturate(1.08) contrast(1.02);
+    animation: photoFloat var(--time) ease-in-out infinite;
+    animation-delay:var(--delay);
+    transform:translateX(-50%) rotate(var(--tilt));
+}
+
+.ambient img.wide {
+    aspect-ratio:4 / 3;
+}
+
+.ambient img:nth-of-type(1) { left:15%; --time:22s; --delay:-5s; --tilt:-8deg; --mid-tilt:7deg; --sway:44px; }
+.ambient img:nth-of-type(2) { left:34%; --time:26s; --delay:-16s; --tilt:9deg; --mid-tilt:-6deg; --sway:-34px; }
+.ambient img:nth-of-type(3) { left:68%; --time:24s; --delay:-10s; --tilt:-5deg; --mid-tilt:8deg; --sway:38px; }
+.ambient img:nth-of-type(4) { left:86%; --time:28s; --delay:-21s; --tilt:7deg; --mid-tilt:-9deg; --sway:-46px; }
+
+#choiceLock {
+    position:fixed;
+    top:clamp(26px, 7vh, 70px);
+    left:50%;
+    width:min(92vw, 980px);
+    transform:translate(-50%, -25px) scale(.96);
+    opacity:0;
+    pointer-events:none;
+    z-index:99999;
+    color:white;
+    font-size:clamp(28px, 6vw, 72px);
+    font-weight:800;
+    line-height:1.12;
+    text-align:center;
+    text-shadow:
+    0 6px 22px rgba(111,19,65,.45),
+    0 0 34px rgba(255,255,255,.62);
+}
+
+#choiceLock.show {
+    animation: lockDrop .7s cubic-bezier(.17,.84,.28,1.25) forwards,
+    lockPulse 1.5s ease-in-out .7s infinite alternate;
+}
+
+.card {
+
+    position:relative;
+    z-index:3;
+    width: min(90%, 600px);
+
+    padding: 45px 35px;
+
+    background: rgba(255,255,255,0.75);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(255,255,255,.45) inset;
+
+    animation: appear .8s ease;
+
+}
+
+.card::before {
+    content:"";
+    position:absolute;
+    inset:12px;
+    border-radius:24px;
+    border:1px solid rgba(255,255,255,.54);
+    pointer-events:none;
+}
+
+.card::after {
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:33px;
+    background:linear-gradient(120deg, rgba(255,111,174,.4), rgba(255,255,255,.2), rgba(117,91,255,.34));
+    filter:blur(16px);
+    opacity:.32;
+    z-index:-1;
+    animation: cardAura 4.5s ease-in-out infinite alternate;
+}
+
+.card.bump {
+    animation: cardBump .42s ease;
+}
+
+
+
+#question {
+
+    color:#4a2c3b;
+
+    font-size:30px;
+
+    line-height:1.4;
+
+    margin-bottom:25px;
+
+}
+
+
+
+#message {
+
+    height:40px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#9b3f67;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.buttons {
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:24px clamp(20px, 7vw, 56px);
+
+    min-height:120px;
+
+}
+
+
+
+button {
+
+    position:relative;
+    overflow:hidden;
+    flex:0 0 auto;
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:50px;
+
+    font-size:22px;
+
+    padding:15px 40px;
+
+    transition:
+    .3s ease;
+
+}
+
+button::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(110deg, transparent 0 32%, rgba(255,255,255,.44) 46%, transparent 60%);
+    transform:translateX(-120%);
+    pointer-events:none;
+}
+
+button:hover::after {
+    animation: buttonShine .72s ease;
+}
+
+
+
+#yesBtn {
+
+    background:linear-gradient(135deg, #ff5fa2, #ff83bf);
+
+    color:white;
+
+    z-index:2;
+
+    transform-origin:center;
+    max-width:100%;
+    white-space:nowrap;
+
+    box-shadow:
+    0 10px 25px rgba(255,111,174,.4),
+    0 0 0 1px rgba(255,255,255,.35) inset;
+
+}
+
+.buttons {
+    overflow: visible;
+}
+
+#yesBtn:hover {
+
+    transform:translateY(-5px);
+
+}
+
+
+
+#noBtn {
+
+    background:white;
+
+    color:#555;
+
+    border:2px solid #eee;
+
+    z-index:3;
+
+}
+
+#noBtn.shake {
+    animation:noShake .36s ease;
+}
+
+
+
+#noBtn:hover {
+
+    transform:translateY(-5px);
+
+    background:#fafafa;
+
+}
+
+
+
+#celebration {
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffd6e7,
+        #ffc1dc
+    );
+
+    opacity:0;
+    transform:scale(1.04);
+    transition:opacity .45s ease, transform .45s ease;
+    z-index:100000;
+
+}
+
+#celebration.show {
+    opacity:1;
+    transform:scale(1);
+}
+
+#celebration::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, transparent 1px 42px),
+    linear-gradient(135deg, rgba(255,255,255,.28), transparent 42%, rgba(255,111,174,.18));
+    animation: celebrationSweep 5s linear infinite;
+}
+
+
+
+.success {
+    position:relative;
+    z-index:1;
+    font-size:45px;
+    font-weight:700;
+    color:#b52b67;
+    text-align:center;
+    padding:0 24px;
+    text-shadow:0 8px 30px rgba(181,43,103,.28);
+    animation:pop .5s ease, successGlow 1.4s ease-in-out .5s infinite alternate;
+}
+
+.success2{
+    margin-top:100px;
+    position:relative;
+    z-index:1;
+    font-size:35px;
+    font-weight:600;
+    color:#b52b67;
+    text-align:center;
+    padding:0 24px;
+    text-shadow:0 8px 30px rgba(181,43,103,.28);
+    opacity:0;
+    animation:show 0.5s ease 2s forwards;
+}
+
+@keyframes show{
+    to{
+        opacity:1;
+    }
+}
+
+.burst-piece {
+    position:fixed;
+    left:var(--x);
+    top:var(--y);
+    width:10px;
+    height:18px;
+    border-radius:10px;
+    background:var(--color);
+    pointer-events:none;
+    z-index:100001;
+    transform:translate(-50%, -50%) rotate(var(--rotate));
+    animation:burst .95s ease-out forwards;
+}
+
+
+#yesBtn.full {
+
+    position: fixed !important;
+
+    inset:0;
+
+    width:100dvw !important;
+    height:100dvh !important;
+    min-width:100vw !important;
+    min-height:100vh !important;
+    max-width:none !important;
+    max-height:none !important;
+
+    padding:0 !important;
+    margin:0 !important;
+
+    border-radius:0 !important;
+
+    font-size:clamp(56px, 12vw, 120px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transform:none !important;
+
+    background:linear-gradient(135deg, #ff4f9a, #ff78bc, #f23b8f);
+    box-shadow:0 0 70px rgba(255,111,174,.85) inset;
+    animation: fullGlow 1.25s ease-in-out infinite alternate;
+    z-index:99990;
+
+}
+
+
+
+@keyframes appear {
+
+    from {
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to {
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+@keyframes bgFlow {
+
+    0%, 100% {
+        background-position:0% 50%;
+    }
+
+    50% {
+        background-position:100% 50%;
+    }
+
+}
+
+
+
+@keyframes lightSweep {
+
+    from {
+        transform:translateX(-8%) translateY(-8%);
+    }
+
+    to {
+        transform:translateX(8%) translateY(8%);
+    }
+
+}
+
+
+
+@keyframes softShift {
+
+    from {
+        transform:translateX(-2%) rotate(-1deg);
+    }
+
+    to {
+        transform:translateX(2%) rotate(1deg);
+    }
+
+}
+
+
+
+@keyframes floatUp {
+
+    from {
+        transform:translateX(-50%) translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    12% {
+        opacity:1;
+    }
+
+    to {
+        transform:translateX(-50%) translateY(-115vh) rotate(22deg);
+        opacity:0;
+    }
+
+}
+
+
+
+@keyframes photoFloat {
+
+    from {
+        transform:translateX(-50%) translateY(0) rotate(var(--tilt)) scale(.88);
+        opacity:0;
+    }
+
+    12% {
+        opacity:.72;
+    }
+
+    50% {
+        transform:translateX(calc(-50% + var(--sway))) translateY(-58vh) rotate(var(--mid-tilt)) scale(1);
+        opacity:.78;
+    }
+
+    to {
+        transform:translateX(-50%) translateY(-116vh) rotate(var(--tilt)) scale(.9);
+        opacity:0;
+    }
+
+}
+
+
+
+@keyframes lockDrop {
+
+    from {
+        opacity:0;
+        transform:translate(-50%, -25px) scale(.96);
+    }
+
+    to {
+        opacity:1;
+        transform:translate(-50%, 0) scale(1);
+    }
+
+}
+
+
+
+@keyframes lockPulse {
+
+    from {
+        text-shadow:
+        0 6px 22px rgba(111,19,65,.45),
+        0 0 30px rgba(255,255,255,.5);
+    }
+
+    to {
+        text-shadow:
+        0 8px 30px rgba(111,19,65,.55),
+        0 0 46px rgba(255,255,255,.85);
+    }
+
+}
+
+
+
+@keyframes cardAura {
+
+    from {
+        opacity:.22;
+        transform:scale(.98);
+    }
+
+    to {
+        opacity:.46;
+        transform:scale(1.01);
+    }
+
+}
+
+
+
+@keyframes cardBump {
+
+    0%, 100% {
+        transform:translateY(0) scale(1);
+    }
+
+    45% {
+        transform:translateY(-5px) scale(1.015);
+    }
+
+}
+
+
+
+@keyframes buttonShine {
+
+    from {
+        transform:translateX(-120%);
+    }
+
+    to {
+        transform:translateX(120%);
+    }
+
+}
+
+
+
+@keyframes noShake {
+
+    0%, 100% {
+        transform:translateX(0);
+    }
+
+    25% {
+        transform:translateX(-7px) rotate(-2deg);
+    }
+
+    55% {
+        transform:translateX(7px) rotate(2deg);
+    }
+
+    80% {
+        transform:translateX(-3px) rotate(-1deg);
+    }
+
+}
+
+
+
+@keyframes celebrationSweep {
+
+    from {
+        transform:translateX(-4%);
+    }
+
+    to {
+        transform:translateX(4%);
+    }
+
+}
+
+
+
+@keyframes successGlow {
+
+    from {
+        transform:translateY(0);
+        filter:drop-shadow(0 0 0 rgba(255,255,255,0));
+    }
+
+    to {
+        transform:translateY(-4px);
+        filter:drop-shadow(0 0 22px rgba(255,255,255,.8));
+    }
+
+}
+
+
+
+@keyframes burst {
+
+    from {
+        opacity:1;
+        transform:translate(-50%, -50%) scale(.7) rotate(var(--rotate));
+    }
+
+    to {
+        opacity:0;
+        transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--spin));
+    }
+
+}
+
+
+
+@keyframes fullGlow {
+
+    from {
+        filter:saturate(1);
+        box-shadow:0 0 50px rgba(255,111,174,.68) inset;
+    }
+
+    to {
+        filter:saturate(1.2);
+        box-shadow:0 0 100px rgba(255,255,255,.48) inset;
+    }
+
+}
+
+
+
+@keyframes pop {
+
+    from {
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+    to {
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="ambient" aria-hidden="true">
+    <span>♡</span>
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <img src="assets/photo-1.jpg" alt="">
+    <img src="assets/photo-2.jpg" alt="">
+    <img class="wide" src="assets/photo-3.jpg" alt="">
+    <img class="wide" src="assets/photo-4.jpg" alt="">
+</div>
+
+
+<div id="choiceLock">
+    ნატალი... სხვა გზა არ გაქვს.
+</div>
+
+
+<div class="card">
+
+    <h1 id="question">
+        ნატალი, ამ შაბათ-კვირას გამოხვალ სასეირნოდ ჩემთან ერთად??
+    </h1>
+
+
+    <p id="message"></p>
+
+
+    <div class="buttons">
+
+        <button id="yesBtn">
+            კი
+        </button>
+
+
+        <button id="noBtn">
+            არა
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+<div id="celebration">
+
+    <div class="success">
+        ვიცოდი რომ დათანხმდებოდიი ❤️
+    </div>
+    <div class="success2">
+        ინსტაგრამზე დავგეგმოთ შეხვედრა
+    </div>
+
+</div>
+
+
+
+<script>
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const message = document.getElementById("message");
+const question = document.getElementById("question");
+const celebration = document.getElementById("celebration");
+const card = document.querySelector(".card");
+const choiceLock = document.getElementById("choiceLock");
+
+
+let noClicks = 0;
+
+const particleColors = [
+    "#ff5fa2",
+    "#ffc1dc",
+    "#ffffff",
+    "#b52b67",
+    "#8f6bff"
+];
+
+
+function restartAnimation(element, className) {
+    element.classList.remove(className);
+    void element.offsetWidth;
+    element.classList.add(className);
+}
+
+
+function createBurst(x, y, count = 44) {
+    for(let i = 0; i < count; i++){
+        const piece = document.createElement("span");
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 85 + Math.random() * 230;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const color = particleColors[i % particleColors.length];
+
+        piece.className = "burst-piece";
+        piece.style.setProperty("--x", `${x}px`);
+        piece.style.setProperty("--y", `${y}px`);
+        piece.style.setProperty("--dx", `${dx}px`);
+        piece.style.setProperty("--dy", `${dy}px`);
+        piece.style.setProperty("--rotate", `${Math.random() * 180}deg`);
+        piece.style.setProperty("--spin", `${360 + Math.random() * 540}deg`);
+        piece.style.setProperty("--color", color);
+        piece.style.animationDuration = `${0.75 + Math.random() * 0.45}s`;
+
+        document.body.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove());
+    }
+}
+
+
+const texts = [
+    "missclick i guess??",
+    "are you sure bro?",
+    "pls bro",
+    "bro just PRESS YES",
+    "ნატალი დააჭირე კის",
+    "ნატალი. .",
+    "APHEX TWIN DAACHIRE KIS",
+    "სონ",
+    "არე ყოუ სურე?",
+    "ნატაპრო.",
+    "კარგად დაფიქრდი",
+    "დაფიქრდი თქო",
+    "მაშინ აღარ მინდა",
+    "აღარ მინდა თქო",
+    "აღარ გამოვდივარ მე კარგად.",
+    "არგაჭრა.",
+    "კიდე აქ რატოხარ.",
+    "არას გარდა იცი რამე",
+    "ok",
+    "სხვა გზა არმაქვს."
+];
+
+
+noBtn.addEventListener("click", () => {
+
+    noClicks++;
+
+    restartAnimation(noBtn, "shake");
+    restartAnimation(card, "bump");
+
+
+    if(noClicks <= texts.length){
+        message.textContent = texts[noClicks - 1];
+    }
+
+
+    const yesFontSize = Math.min(22 + noClicks * 2, 62);
+    const yesPaddingY = Math.min(15 + noClicks, 36);
+    const yesPaddingX = Math.min(40 + noClicks * 4, 124);
+
+    yesBtn.style.fontSize = `${yesFontSize}px`;
+    yesBtn.style.padding = `${yesPaddingY}px ${yesPaddingX}px`;
+
+
+    if(noClicks === 21){
+
+        message.textContent = "ნატალი... აღარ გაქვს არჩევანი 😭";
+
+        noBtn.style.display = "none";
+        question.style.display = "none";
+
+
+        // ვშლით ყველა ძველ ზომას
+        yesBtn.removeAttribute("style");
+
+        document.body.appendChild(yesBtn);
+
+
+        // ვაძლევთ საბოლოო კლასს
+        yesBtn.classList.add("full");
+        choiceLock.classList.add("show");
+
+    }
+
+});
+
+
+
+yesBtn.addEventListener("click", (event) => {
+
+    celebration.style.display = "flex";
+    choiceLock.classList.remove("show");
+    createBurst(event.clientX || window.innerWidth / 2, event.clientY || window.innerHeight / 2);
+
+    requestAnimationFrame(() => {
+        celebration.classList.add("show");
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>
